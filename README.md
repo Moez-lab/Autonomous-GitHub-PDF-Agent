@@ -7,7 +7,7 @@ An intelligent autonomous AI agent built with **LangGraph**, **Google Gemini**, 
 - **Autonomous Agent**: Self-directed AI that can make decisions and use tools independently
 - **GitHub Integration**: Fetch and analyze README files from GitHub repositories
 - **Company Knowledge Base**: Search internal policies using Pinecone vector database
-- **FastAPI Backend**: RESTful API for chat interactions
+- **Streamlit Web App**: Interactive web interface for chat interactions
 - **Memory Management**: Maintains conversation history with configurable memory window
 - **Human Approval Option**: Optional tripwire for human oversight before tool execution
 - **Streaming Support**: Real-time response streaming with Google Gemini
@@ -23,7 +23,7 @@ AI Agent/
 ├── data/
 │   └── pdf1.pdf               # PDF documents for knowledge base
 ├── src/
-│   ├── main.py                # FastAPI application and chat endpoint
+│   ├── main.py                # Streamlit web application
 │   ├── agents/
 │   │   └── brain.py           # LLM logic and tool binding
 │   ├── graph/
@@ -42,7 +42,7 @@ AI Agent/
 - **Framework**: [LangGraph](https://langchain-ai.github.io/langgraph/) - State machine for agents
 - **LLM**: Google Gemini 2.5 Flash
 - **Vector Database**: Pinecone (for semantic search)
-- **API Server**: FastAPI
+- **Web App**: Streamlit
 - **Document Processing**: LangChain (PDF loader, embeddings)
 - **Config**: YAML + .env files
 
@@ -115,40 +115,22 @@ observability:
 
 ## 🏃 Running the Application
 
-### Start the API Server
+### Start the Web App
 ```bash
-uvicorn src.main:app --reload --port 8000
+streamlit run src/main.py
 ```
 
-The API will be available at `http://localhost:8000`
-
-### API Endpoints
-
-**POST `/chat`** - Send a message to the agent
-```json
-{
-  "message": "Can you summarize the github readme for Moez-lab/Portfolio?",
-  "thread_id": "conversation_1"
-}
-```
-
-**Response:**
-```json
-{
-  "reply": "The portfolio repository contains...",
-  "thread_id": "conversation_1"
-}
-```
+The web app will be available at `http://localhost:8501`
 
 ## 🧠 How It Works
 
-1. **User sends message** → FastAPI receives chat request
+1. **User sends message** → Streamlit web app receives chat input
 2. **Agent processes** → LangGraph workflow:
    - Brain node calls Gemini LLM with tools
    - LLM decides which tools to use (GitHub, Policies, or reply)
    - Tool node executes actions
    - Results loop back to brain for refinement
-3. **Response returned** → Cleaned output sent back to user
+3. **Response displayed** → Cleaned output shown in the chat interface
 
 ### Tools Available
 
@@ -192,8 +174,16 @@ END (return response)
 
 ## 🧪 Example Usage
 
+```bash
+# Run the Streamlit app
+streamlit run src/main.py
+```
+
+Then open your browser to `http://localhost:8501` and start chatting with the agent!
+
+For direct Python usage (without Streamlit):
 ```python
-# Direct Python usage (without FastAPI)
+# Direct Python usage (without Streamlit)
 from graph.workflow import app
 
 user_prompt = "What are the company remote work policies?"
@@ -227,7 +217,7 @@ Key packages (see `requirements.txt` for full list):
 - `langgraph` - Agentic workflows
 - `langchain-google-genai` - Google Gemini integration
 - `langchain-pinecone` - Vector database
-- `fastapi` - Web API
+- `streamlit` - Web application framework
 - `pydantic` - Data validation
 
 ## 🔄 Memory Management
@@ -260,5 +250,5 @@ Pull requests are welcome! For major changes, please open an issue first to disc
 
 ---
 
-**Last Updated**: March 28, 2026  
-**Version**: 1.0
+**Last Updated**: March 29, 2026  
+**Version**: 2.0
