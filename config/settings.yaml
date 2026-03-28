@@ -1,0 +1,30 @@
+model: 
+  provider: google
+  name: gemini-2.5-flash
+  temperature: 0.1
+  max_tokens: 2048
+  stream: true
+
+workflow:
+  max_autonomous_loops: 5  
+  require_human_approval: false
+  timeout_seconds: 120 
+  memory_window: 10 # conext window size if a conversation gets too long, this tells the agent to only remember the last 10 messages and "forget" the oldest ones to save tokens and money.
+
+tools:
+  github_scraper:
+    default_branch: "main"
+    max_files_to_read: 5
+  web_search:
+    max_results: 5
+  pdf_path:
+
+pinecone:
+  index_name: "autonomous" # Must match your Pinecone dashboard!
+
+PDF:
+  pdf1: pdf1.pdf
+
+observability:
+  log_level: "DEBUG"                 # Options: DEBUG, INFO, WARNING, ERROR
+  enable_langsmith: true             # Toggle LangSmith tracing on or off
